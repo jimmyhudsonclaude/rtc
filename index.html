@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock Traffic Control</title>
+<style>html,body{margin:0;height:100%;background:#0a1020;color:#8d9bbb;font:18px system-ui,sans-serif;display:flex;align-items:center;justify-content:center}</style>
+</head>
+<body>
+<p id="msg">Opening the calendar…</p>
+<script>
+  // Short link for typing on a TV remote: jimmyhudsonclaude.github.io/rtc/#1abcd2345
+  // First character = which TV (1 or 2), the rest = the short TV key.
+  var h = (location.hash || '').replace('#', '').replace(/\s/g, '').toLowerCase();
+  if (h.length > 1) {
+    var screen = h.charAt(0) === '2' ? '2' : '1';
+    location.replace('https://jimmyhudsonclaude.github.io/rock-traffic-control/tv.html?screen=' + screen + '&app=1#key=' + h.slice(1));
+  } else {
+    document.getElementById('msg').textContent = 'This link is missing its TV number and key.';
+  }
+</script>
+</body>
+</html>
